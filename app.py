@@ -16,7 +16,7 @@ def add_security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["Referrer-Policy"] = "no-referrer"
     response.headers["Content-Security-Policy"] = (
-        "default-src 'none'; frame-ancestors 'none'"
+        "default-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
     )
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
     response.headers["Cross-Origin-Resource-Policy"] = "same-origin"
@@ -24,6 +24,18 @@ def add_security_headers(response):
     response.headers["Cross-Origin-Embedder-Policy"] = "require-corp"
     response.headers["Cache-Control"] = "no-store"
     return response
+
+
+@app.route("/")
+def index():
+    """Return service metadata and status."""
+    return jsonify({"service": "devsecops-pipeline", "status": "ok"})
+
+
+@app.errorhandler(404)
+def not_found(_error):
+    """Return JSON 404 responses instead of default HTML error pages."""
+    return jsonify({"error": "not found"}), 404
 
 
 @app.route("/health")

@@ -9,10 +9,22 @@ def client():
         yield client
 
 
+def test_index(client):
+    res = client.get("/")
+    assert res.status_code == 200
+    assert res.get_json() == {"service": "devsecops-pipeline", "status": "ok"}
+
+
 def test_health(client):
     res = client.get("/health")
     assert res.status_code == 200
     assert res.get_json() == {"status": "ok"}
+
+
+def test_not_found_returns_json(client):
+    res = client.get("/does-not-exist")
+    assert res.status_code == 404
+    assert res.get_json() == {"error": "not found"}
 
 
 def test_security_headers(client):
@@ -20,7 +32,11 @@ def test_security_headers(client):
     assert res.headers.get("X-Content-Type-Options") == "nosniff"
     assert res.headers.get("X-Frame-Options") == "DENY"
     assert res.headers.get("Referrer-Policy") == "no-referrer"
-    assert "default-src 'none'" in res.headers.get("Content-Security-Policy", "")
+    csp = res.headers.get("Content-Security-Policy", "")
+    assert "default-src 'none'" in csp
+    assert "frame-ancestors 'none'" in csp
+    assert "form-action 'none'" in csp
+    assert "base-uri 'none'" in csp
     assert res.headers.get("Cross-Origin-Resource-Policy") == "same-origin"
     assert res.headers.get("Cross-Origin-Opener-Policy") == "same-origin"
     assert res.headers.get("Cross-Origin-Embedder-Policy") == "require-corp"

@@ -82,6 +82,7 @@ The API will be available at `http://localhost:5000`.
 
 | Method | Endpoint | Description |
 |---|---|---|
+| GET | `/` | Service status metadata |
 | GET | `/health` | Health check |
 | GET | `/users` | Returns list of users |
 | POST | `/login` | Accepts `{"username": "..."}` |
