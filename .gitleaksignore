@@ -1,0 +1,4 @@
+# Intentional dummy AWS keys committed and removed during initial Gitleaks testing
+# (added in f382449 / 911ccc4, removed in e07247b).
+f382449de7c0f8b906507b65d882d8142044c631:app.py:aws-access-token:2
+911ccc4a59e84ae5a620784fa106fe75c7c5274a:app.py:aws-access-token:2

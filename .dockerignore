@@ -1,5 +1,16 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
 .git/
 .github/
+.env
+.env.*
+.trivyignore
+.gitleaksignore
+.gitignore
+test_app.py
+requirements-dev.txt
+README.md
